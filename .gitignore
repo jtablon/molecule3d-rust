@@ -1,0 +1,23 @@
+# Rust build artifacts
+target/
+Cargo.lock
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Logs
+*.log
+
+# Temporary screenshots (keep only final ones)
+screenshot*.png
+!screenshot_final.png
+!screenshot_split.png
+!screenshot_cram2.png
+
+# Web build intermediate
+web/browser_check*.png
