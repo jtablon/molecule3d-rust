@@ -249,7 +249,7 @@ async fn main() {
 
         let mut center = vec3(trans.x, trans.y, 0.0);
         for t in &transformed { center += vec3(t.atom.x, t.atom.y, t.atom.z); }
-        center /= (transformed.len().max(1) as f32);
+        center /= transformed.len().max(1) as f32;
         draw_grid(center, scale);
 
         #[derive(Clone, Copy)]
@@ -323,7 +323,6 @@ async fn main() {
         y += 24.0;
         if double_count > 0 {
             draw_text(&format!("Dont doubles : {}", double_count), margin + 6.0, y, 18.0, Color::from_rgba(220, 220, 230, 255));
-            y += 24.0;
         }
 
         y = screen_h - 120.0;
