@@ -21,3 +21,7 @@ screenshot*.png
 
 # Web build intermediate
 web/browser_check*.png
+web/browser_split*.png
+screenshot_anim*.png
+screenshot_modes*.png
+screenshot_co2*.png

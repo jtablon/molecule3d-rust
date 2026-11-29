@@ -31,11 +31,84 @@ Les coordonnées 3D des atomes et la liste des liaisons ont été extraites du s
 
 | Action | Contrôle |
 |--------|----------|
-| Rotation 3D | Clic gauche + glisser |
+| Rotation 3D | Clic gauche + glisser (zone de droite) |
 | Translation | Shift + clic gauche + glisser |
 | Zoom | Molette de la souris (ou +/-) |
 | Molécule suivante/précédente | ← / → |
+| Pause / reprise de l'animation | Espace |
 | Reset | R |
+
+## Vues multi-modes de vibration
+
+La zone de droite affiche **une molécule par mode de vibration interne**, disposées
+en grille et animées simultanément. Chaque vue porte son numéro, son nom et sa
+plage spectrale typique.
+
+Le nombre de modes internes suit le comptage classique :
+
+- molécule non linéaire : **3N − 6** modes
+- molécule linéaire : **3N − 5** modes
+
+où N est le nombre d'atomes (les 3 translations et 3 rotations rigides — 2 si
+linéaire — sont retirées).
+
+Modes représentés : élongations symétrique (νs) et asymétrique (νa),
+élongation de liaison (ν), déformation angulaire (δ), et pour les molécules à
+4 atomes ou plus : rocking (ρ), wagging (ω), twisting (τ), hors du plan (γ).
+
+## Informations physiques affichées
+
+### Géométrie
+
+| Grandeur | Définition |
+|---|---|
+| angle X–Y–Z | angle entre deux liaisons partant du même atome |
+| plan molécule / écran | angle entre la normale du plan moléculaire (moindres carrés) et l'axe de visée |
+| longueur de liaison | distance interatomique en pm |
+
+### Spectroscopie infrarouge (élongations)
+
+Modèle harmonique de Hooke appliqué à chaque liaison :
+
+$$\tilde{\nu} = \frac{1}{2\pi c}\sqrt{\frac{k}{\mu}}$$
+
+avec :
+
+- $\tilde{\nu}$ : nombre d'onde (cm⁻¹)
+- $k$ : constante de force de la liaison (N·m⁻¹)
+- $\mu = \dfrac{m_1 m_2}{m_1 + m_2}$ : masse réduite (uma)
+- $c = 2{,}99792458\times10^{10}$ cm·s⁻¹
+
+La longueur d'onde dans le vide se déduit par :
+
+$$\lambda = \frac{1}{\tilde{\nu}}$$
+
+et l'énergie du photon correspondant :
+
+$$E = hc\tilde{\nu} = h\nu$$
+
+### Rotation moléculaire
+
+Moment d'inertie autour d'un axe passant par le centre de masse :
+
+$$I = \sum_i m_i r_{\perp i}^{2}$$
+
+Constante rotationnelle :
+
+$$B = \frac{h}{8\pi^{2} I c}$$
+
+Position des raies du spectre de rotation (approximation du rotateur rigide) :
+
+$$\tilde{\nu}_{J\to J+1} = 2B(J+1)$$
+
+Ordres de grandeur utilisés pour les constantes de force (N·m⁻¹) :
+O–H ≈ 780, N–H ≈ 700, C–H ≈ 520, C–O ≈ 450, C=C ≈ 440, O=O ≈ 480,
+liaisons lourdes ≈ 350 ; une liaison double est multipliée par ≈ 1,6.
+
+> Ces valeurs sont des **estimations pédagogiques** destinées à situer les
+> modes les uns par rapport aux autres. Un spectre réellement prédictif
+> nécessiterait la matrice des constantes de force (analyse GF de Wilson)
+> et un champ de force quantochimique.
 
 ## Compilation bureau
 
